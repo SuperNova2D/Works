@@ -184,12 +184,16 @@
         </section>
 
         <footer>
-            <a href="mailto:jalilziata@email.com" class="footer-email">jalilziata@email.com</a>
+            <a href="mailto:jalilziata@gmail.com" class="footer-email">jalilziata@gmail.com</a>
             &copy; 2026 Ziata Abdeldjalil. All Rights Reserved.
         </footer>
     </div>
 
     <script>
+        // TAB TITLE
+        let originalTitle = document.title;
+        window.onblur = () => { document.title = "come back please! 🥺"; };
+        window.onfocus = () => { document.title = originalTitle; };
         /* --- CONSTELLATION ENGINE --- */
         const canvas = document.getElementById("particle-canvas");
         const ctx = canvas.getContext("2d");
@@ -257,4 +261,5 @@
         }, 3500);
     </script>
 </body>
+
 </html>
