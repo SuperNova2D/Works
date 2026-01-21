@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jalil Portfolio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-mint: rgb(89, 255, 213);
+            --bg-dark: #0d0d0f;
+        }
+
+        html, body {
+            background-color: var(--bg-dark);
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        #particle-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+        }
+
+        #main-content {
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        section { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; margin-bottom: 80px; }
+
+        /* --- 3D INTERACTIVE DISC (FIXED) --- */
+        .profile-wrapper { 
+            display: flex; 
+            justify-content: center; 
+            margin-bottom: 30px; 
+            perspective: 1000px; 
+        }
+
+        .profile-card {
+            width: 200px; 
+            height: 200px;
+            border-radius: 50%;
+            position: relative;
+            transform-style: preserve-3d;
+            /* Smooth return to center when mouse leaves */
+            transition: transform 0.5s ease-out; 
+            cursor: pointer;
+        }
+
+        .profile-card img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-mint);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            pointer-events: none; /* Let the parent handle hover */
+        }
+
+        /* --- HERO & SOCIALS --- */
+        .hero { text-align: center; }
+        .hero h1 { font-size: clamp(2rem, 8vw, 4.5rem); margin: 0; }
+        #name-span { color: var(--primary-mint); }
+        
+        .social-links {
+            margin: 25px 0;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+        .social-links a { color: white; font-size: 1.5rem; transition: 0.3s; text-decoration: none; }
+        .social-links a:hover { color: var(--primary-mint); transform: scale(1.2); }
+
+        /* --- SKILLS --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .skill-card {
+            background-color: white; color: #222;
+            padding: 20px; border-radius: 20px;
+            text-align: center; display: flex; flex-direction: column;
+            align-items: center; gap: 10px; font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        .skill-card i { font-size: 2.5rem; }
+        .skill-card:hover { transform: translateY(-10px); background-color: var(--primary-mint); }
+
+        /* --- EDUCATION --- */
+        .edu-item {
+            display: flex; gap: 25px; align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px; border-radius: 20px; margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .edu-logo {
+            width: 70px; height: 70px; background: white;
+            border-radius: 12px; display: flex; align-items: center;
+            justify-content: center; font-weight: bold; color: #222; flex-shrink: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .footer-email { display: block; color: var(--primary-mint); font-weight: bold; text-decoration: none; margin-bottom: 10px; }
+
+        #loader {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            font-family: monospace; font-size: 1.5rem; color: var(--primary-mint); z-index: 1000;
+        }
+        .cursor { display: inline-block; width: 12px; height: 1.2em; background: var(--primary-mint); animation: blink 0.8s infinite; vertical-align: middle; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="loader">INITIALIZING<span class="cursor"></span></div>
+    <canvas id="particle-canvas"></canvas>
+
+    <div id="main-content">
+        <section class="hero">
+            <div class="profile-wrapper">
+                <div class="profile-card" id="tilt-card">
+                    <img src="https://cdn.discordapp.com/avatars/269840914208260096/7eee217912e1a2ddb7e4810ad00217f6.png?size=4096" alt="">
+                </div>
+            </div>
+            <h1>Hi, I'm <span id="name-span"></span></h1>
+            
+            <div class="social-links">
+                <a href="https://www.instagram.com/jal_.zi?utm_source=qr&igsh=MWJsbDZjODNpMTRtYw=="><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://discord.com/users/269840914208260096"><i class="fa-brands fa-discord"></i></a>
+            </div>
+
+            <p style="opacity: 0.7; letter-spacing: 5px; margin-top: 20px;">18 Years Old | DevOps & Full-Stack Engineer</p>
+        </section>
+
+        <section>
+            <h2 style="border-left: 5px solid var(--primary-mint); padding-left: 15px;">MY SKILLS</h2>
+            <div class="skills-grid">
+                <div class="skill-card"><i class="devicon-python-plain"></i>Python</div>
+                <div class="skill-card"><i class="devicon-docker-plain"></i>Docker</div>
+                <div class="skill-card"><i class="devicon-flutter-plain"></i>Flutter</div>
+                <div class="skill-card"><i class="devicon-mongodb-plain"></i>MongoDB</div>
+                <div class="skill-card"><i class="devicon-javascript-plain"></i>JS</div>
+                <div class="skill-card"><i class="devicon-mysql-plain"></i>SQL</div>
+                <div class="skill-card"><i class="devicon-c-plain"></i>C</div>
+                <div class="skill-card"><i class="devicon-kotlin-plain"></i>Kotlin</div>
+                <div class="skill-card"><i class="devicon-dart-plain"></i>Dart</div>
+                <div class="skill-card"><i class="devicon-html5-plain"></i>HTML</div>
+                <div class="skill-card"><i class="devicon-css3-plain"></i>CSS</div>
+            </div>
+        </section>
+
+        <section>
+            <h2 style="border-left: 5px solid var(--primary-mint); padding-left: 15px;">EDUCATION</h2>
+            <div class="edu-item">
+                <div class="edu-logo">CS</div>
+                <div class="edu-text"><h3>Computer Science - USTHB</h3><p>LMD Track</p><p>2025-Current</p></div>
+            </div>
+            <div class="edu-item">
+                <div class="edu-logo"> <> </div>
+                <div class="edu-text"><h3>Masters Degree</h3><p>COMING SOON</p></div>
+            </div>
+        </section>
+
+        <footer>
+            <a href="mailto:jalilziata@email.com" class="footer-email">jalilziata@email.com</a>
+            &copy; 2026 Ziata Abdeldjalil. All Rights Reserved.
+        </footer>
+    </div>
+
+    <script>
+        /* --- CONSTELLATION ENGINE --- */
+        const canvas = document.getElementById("particle-canvas");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+
+        class Particle {
+            constructor() { this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height; this.vx = (Math.random() - 0.5) * 1.2; this.vy = (Math.random() - 0.5) * 1.2; }
+            draw() { ctx.fillStyle = "rgba(255, 255, 255, 0.8)"; ctx.beginPath(); ctx.arc(this.x, this.y, 2, 0, Math.PI * 2); ctx.fill(); }
+            update() { this.x += this.vx; this.y += this.vy; if (this.x < 0 || this.x > canvas.width) this.vx *= -1; if (this.y < 0 || this.y > canvas.height) this.vy *= -1; }
+        }
+        for (let i = 0; i < 80; i++) particles.push(new Particle());
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, i) => {
+                p.update(); p.draw();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j]; const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 150) { ctx.strokeStyle = `rgba(89, 255, 213, ${1 - dist/150})`; ctx.lineWidth = 0.6; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y); ctx.stroke(); }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        /* --- FIXED 3D TILT (ONLY ON HOVER) --- */
+        const card = document.getElementById('tilt-card');
+        
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left; // x position within the element.
+            const y = e.clientY - rect.top;  // y position within the element.
+            
+            const centerX = rect.width / 6;
+            const centerY = rect.height / 6;
+            
+            // Calculate tilt (inverted to follow mouse correctly)
+            const rotateX = (centerY - y) / 10; 
+            const rotateY = (x - centerX) / 10;
+            
+            card.style.transition = "transform 0.1s ease";
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transition = "transform 0.5s ease-out";
+            card.style.transform = `rotateX(0deg) rotateY(0deg) scale(1)`;
+        });
+
+        /* --- REVEAL LOGIC --- */
+        const nameText = "Ziata Abdeldjalil"; 
+        let charIdx = 0;
+        function type() {
+            if (charIdx < nameText.length) {
+                document.getElementById("name-span").textContent += nameText.charAt(charIdx);
+                charIdx++; setTimeout(type, 150);
+            }
+        }
+        setTimeout(() => {
+            document.getElementById("loader").style.display = "none";
+            canvas.style.opacity = "1";
+            document.getElementById("main-content").style.opacity = "1";
+            type();
+        }, 3500);
+    </script>
+</body>
+</html>
