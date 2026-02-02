@@ -10,8 +10,70 @@
         :root {
             --primary-mint: rgb(89, 255, 213);
             --bg-dark: #0d0d0f;
+            --glass: rgba(255, 255, 255, 0.05);
         }
 
+        /* --- CREATIVE STICKY AUDIO --- */
+        .audio-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(13, 13, 15, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 10px 18px;
+            border-radius: 50px;
+            border: 1px solid rgba(89, 255, 213, 0.3);
+            transition: 0.3s;
+        }
+        
+        .audio-container:hover {
+            border-color: var(--primary-mint);
+            background: rgba(13, 13, 15, 1);
+        }
+
+        .music-waves {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 15px;
+        }
+
+        .wave {
+            width: 3px;
+            height: 5px;
+            background: var(--primary-mint);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        .playing .wave {
+            animation: wave-animation 0.6s infinite alternate;
+        }
+        .playing .wave:nth-child(2) { animation-delay: 0.2s; }
+        .playing .wave:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes wave-animation {
+            from { height: 5px; }
+            to { height: 15px; }
+        }
+
+        #play-pause-btn {
+            background: none;
+            border: none;
+            color: var(--primary-mint);
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        /* --- BASE STYLES --- */
         html, body {
             background-color: var(--bg-dark);
             margin: 0;
@@ -41,9 +103,9 @@
             padding: 80px 20px;
         }
 
-        section { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; margin-bottom: 80px; }
+        section { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; margin-bottom: 100px; }
 
-        /* --- 3D INTERACTIVE DISC (FIXED) --- */
+        /* --- 3D INTERACTIVE DISC --- */
         .profile-wrapper { 
             display: flex; 
             justify-content: center; 
@@ -57,10 +119,20 @@
             border-radius: 50%;
             position: relative;
             transform-style: preserve-3d;
-            /* Smooth return to center when mouse leaves */
-            transition: transform 0.5s ease-out; 
+            transition: transform 0.1s ease-out; 
             cursor: pointer;
         }
+
+        /* NEW: Annoyed Shaking */
+        @keyframes annoyed-shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            70% { transform: translate(3px, 1px) rotate(0deg); }
+            90% { transform: translate(-1px, -1px) rotate(1deg); }
+        }
+        .is-annoyed { animation: annoyed-shake 0.15s infinite; }
 
         .profile-card img {
             width: 100%; height: 100%;
@@ -68,7 +140,8 @@
             object-fit: cover;
             border: 4px solid var(--primary-mint);
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-            pointer-events: none; /* Let the parent handle hover */
+            pointer-events: none;
+            transition: border-color 0.3s;
         }
 
         /* --- HERO & SOCIALS --- */
@@ -84,8 +157,14 @@
         }
         .social-links a { color: white; font-size: 1.5rem; transition: 0.3s; text-decoration: none; }
         .social-links a:hover { color: var(--primary-mint); transform: scale(1.2); }
+        .PNumber {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
 
-        /* --- SKILLS --- */
+        /* --- SKILLS GRID --- */
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
@@ -102,10 +181,33 @@
         .skill-card i { font-size: 2.5rem; }
         .skill-card:hover { transform: translateY(-10px); background-color: var(--primary-mint); }
 
+        /* --- PROJECTS SECTION --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .project-card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            transition: 0.4s;
+        }
+        .project-card:hover {
+            border-color: var(--primary-mint);
+            transform: translateY(-5px);
+            background: rgba(89, 255, 213, 0.05);
+        }
+        .project-card h3 { margin-top: 0; color: var(--primary-mint); }
+        .project-tags { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+        .tag { font-size: 0.7rem; background: rgba(89, 255, 213, 0.1); color: var(--primary-mint); padding: 4px 10px; border-radius: 5px; text-transform: uppercase; font-weight: bold; }
+
         /* --- EDUCATION --- */
         .edu-item {
             display: flex; gap: 25px; align-items: center;
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--glass);
             padding: 25px; border-radius: 20px; margin-bottom: 20px;
             border: 1px solid rgba(255,255,255,0.1);
         }
@@ -113,7 +215,9 @@
             width: 70px; height: 70px; background: white;
             border-radius: 12px; display: flex; align-items: center;
             justify-content: center; font-weight: bold; color: #222; flex-shrink: 0;
+            transition: 0.3s;
         }
+        .edu-logo:hover { transform: scale(1.1); background: var(--primary-mint); }
 
         footer {
             text-align: center;
@@ -129,9 +233,24 @@
         }
         .cursor { display: inline-block; width: 12px; height: 1.2em; background: var(--primary-mint); animation: blink 0.8s infinite; vertical-align: middle; }
         @keyframes blink { 50% { opacity: 0; } }
+
+        h2 { border-left: 5px solid var(--primary-mint); padding-left: 15px; }
     </style>
 </head>
 <body>
+
+    <div class="audio-container" id="audio-visualizer">
+        <button id="play-pause-btn"><i class="fas fa-play"></i></button>
+        <div class="music-waves">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+        <span style="font-size: 0.65rem; letter-spacing: 1.5px; opacity: 0.8; font-family: monospace;">SYSTEM_OS.mp3</span>
+        <audio id="main-audio" loop>
+            <source src="DISCORD MUSIC.mp3" type="audio/mpeg">
+        </audio>
+    </div>
 
     <div id="loader">INITIALIZING<span class="cursor"></span></div>
     <canvas id="particle-canvas"></canvas>
@@ -140,7 +259,7 @@
         <section class="hero">
             <div class="profile-wrapper">
                 <div class="profile-card" id="tilt-card">
-                    <img src="https://cdn.discordapp.com/avatars/269840914208260096/7eee217912e1a2ddb7e4810ad00217f6.png?size=4096" alt="">
+                    <img src="https://cdn.discordapp.com/avatars/269840914208260096/116e8cc318200aa26f8cbc4f1065eb34.png?size=4096" alt="PFP" id="pfp-img">
                 </div>
             </div>
             <h1>Hi, I'm <span id="name-span"></span></h1>
@@ -150,12 +269,12 @@
                 <a href="#"><i class="fa-brands fa-linkedin"></i></a>
                 <a href="https://discord.com/users/269840914208260096"><i class="fa-brands fa-discord"></i></a>
             </div>
-
-            <p style="opacity: 0.7; letter-spacing: 5px; margin-top: 20px;">18 Years Old | DevOps & Full-Stack Engineer</p>
+            <div class="PNumber">+213 555 60 64 13</div>
+            <p style="opacity: 0.7; letter-spacing: 5px; margin-top: 20px; font-size: 0.9rem;">18 Years Old | DevOps & Software Engineer</p>
         </section>
 
         <section>
-            <h2 style="border-left: 5px solid var(--primary-mint); padding-left: 15px;">MY SKILLS</h2>
+            <h2>MY SKILLS</h2>
             <div class="skills-grid">
                 <div class="skill-card"><i class="devicon-python-plain"></i>Python</div>
                 <div class="skill-card"><i class="devicon-docker-plain"></i>Docker</div>
@@ -168,11 +287,45 @@
                 <div class="skill-card"><i class="devicon-dart-plain"></i>Dart</div>
                 <div class="skill-card"><i class="devicon-html5-plain"></i>HTML</div>
                 <div class="skill-card"><i class="devicon-css3-plain"></i>CSS</div>
+                <div class="skill-card"><i class="devicon-react-plain"></i>React</div>
             </div>
         </section>
 
         <section>
-            <h2 style="border-left: 5px solid var(--primary-mint); padding-left: 15px;">EDUCATION</h2>
+            <h2>MY PROJECTS</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3>Earth Login</h3>
+                    <p>Interactive login page using earth's orbit towards the sun to set the user's birthday</p>
+                    <div class="project-tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JS</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3>Arrow Shooting</h3>
+                    <p>A 3D-Interactive web game to demonstrate physics by using JavaScript</p>
+                    <div class="project-tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JS</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3>TBA</h3>
+                    <p>Visit the page later to see what i am cooking 👀</p>
+                    <div class="project-tags">
+                        <span class="tag">TAG1</span>
+                        <span class="tag">TAG2</span>
+                        <span class="tag">TAG3</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>EDUCATION</h2>
             <div class="edu-item">
                 <div class="edu-logo">CS</div>
                 <div class="edu-text"><h3>Computer Science - USTHB</h3><p>LMD Track</p><p>2025-Current</p></div>
@@ -184,16 +337,12 @@
         </section>
 
         <footer>
-            <a href="mailto:jalilziata@gmail.com" class="footer-email">jalilziata@gmail.com</a>
+            <a href="mailto:jalilziata@email.com" class="footer-email">jalilziata@email.com</a>
             &copy; 2026 Ziata Abdeldjalil. All Rights Reserved.
         </footer>
     </div>
 
     <script>
-        // TAB TITLE
-        let originalTitle = document.title;
-        window.onblur = () => { document.title = "come back please! 🥺"; };
-        window.onfocus = () => { document.title = originalTitle; };
         /* --- CONSTELLATION ENGINE --- */
         const canvas = document.getElementById("particle-canvas");
         const ctx = canvas.getContext("2d");
@@ -220,30 +369,82 @@
         }
         animate();
 
-        /* --- FIXED 3D TILT (ONLY ON HOVER) --- */
-        const card = document.getElementById('tilt-card');
-        
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left; // x position within the element.
-            const y = e.clientY - rect.top;  // y position within the element.
-            
-            const centerX = rect.width / 6;
-            const centerY = rect.height / 6;
-            
-            // Calculate tilt (inverted to follow mouse correctly)
-            const rotateX = (centerY - y) / 10; 
-            const rotateY = (x - centerX) / 10;
-            
-            card.style.transition = "transform 0.1s ease";
-            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+        /* --- AUDIO LOGIC --- */
+        const audio = document.getElementById("main-audio");
+        const btn = document.getElementById("play-pause-btn");
+        const container = document.getElementById("audio-visualizer");
+
+        btn.addEventListener("click", () => {
+            if (audio.paused) {
+                audio.play();
+                btn.innerHTML = '<i class="fas fa-pause"></i>';
+                container.classList.add("playing");
+            } else {
+                audio.pause();
+                btn.innerHTML = '<i class="fas fa-play"></i>';
+                container.classList.remove("playing");
+            }
         });
 
-        card.addEventListener('mouseleave', () => {
-            card.style.transition = "transform 0.5s ease-out";
-            card.style.transform = `rotateX(0deg) rotateY(0deg) scale(1)`;
-        });
+        /* --- 3D TILT & ANNOYED LOGIC --- */
+const card = document.getElementById('tilt-card');
+const pfpImg = document.getElementById('pfp-img');
+let hoverTimer;
+let shakeTimer;
+let isAnnoyed = false;
+let isEscaped = false; // New flag to prevent immediate snapping back
 
+card.addEventListener('mouseenter', () => {
+    if (isEscaped) return; // Don't restart logic if it's already away
+
+    shakeTimer = setTimeout(() => {
+        isAnnoyed = true;
+        pfpImg.classList.add('is-annoyed');
+        pfpImg.style.borderColor = "#ff4d4d"; 
+
+        hoverTimer = setTimeout(() => {
+            const randomX = (Math.random() - 0.5) * 600; 
+            const randomY = (Math.random() - 0.5) * 400;
+            
+            isEscaped = true; // Lock the position
+            card.style.transition = "transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
+            card.style.transform = `translate(${randomX}px, ${randomY}px) scale(0.7) rotate(25deg)`;
+            
+            // Remove the shake but keep the red border to show it's still "mad"
+            pfpImg.classList.remove('is-annoyed');
+        }, 2000);
+    }, 3000);
+});
+
+card.addEventListener('mousemove', (e) => {
+    // If it's annoyed or already escaped, disable the 3D tilt
+    if (isAnnoyed || isEscaped) return;
+
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = (centerY - y) / 3; 
+    const rotateY = (x - centerX) / 3;
+    card.style.transition = "transform 0.1s ease-out";
+    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+});
+
+card.addEventListener('mouseleave', () => {
+    clearTimeout(shakeTimer);
+    clearTimeout(hoverTimer);
+    
+    // Reset everything
+    isAnnoyed = false;
+    isEscaped = false; 
+    pfpImg.classList.remove('is-annoyed');
+    pfpImg.style.borderColor = "var(--primary-mint)";
+    
+    // Smoothly return home
+    card.style.transition = "transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)";
+    card.style.transform = `translate(0,0) rotateX(0deg) rotateY(0deg) scale(1)`;
+});
         /* --- REVEAL LOGIC --- */
         const nameText = "Ziata Abdeldjalil"; 
         let charIdx = 0;
@@ -258,8 +459,28 @@
             canvas.style.opacity = "1";
             document.getElementById("main-content").style.opacity = "1";
             type();
-        }, 3500);
+        }, 3000);
+        /* --- TAB PERSUASION LOGIC --- */
+const originalTitle = document.title;
+const beggingTitle = "COME BACK! 🥺";
+const chineseTitle = "我想你 (I miss you)";
+let tabTimeout;
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        // First change: Immediate "Begging"
+        document.title = beggingTitle;
+
+        // Second change: Wait 5 seconds, then switch to Chinese
+        tabTimeout = setTimeout(() => {
+            document.title = chineseTitle;
+        }, 10000); 
+    } else {
+        // User came back: Cancel the timer and reset
+        clearTimeout(tabTimeout);
+        document.title = originalTitle;
+    }
+});
     </script>
 </body>
-
 </html>
